@@ -1,4 +1,4 @@
-const { createPublicClient, http, getStorageAt, parseAbiItem, decodeAbiParameters } = require('viem');
+const { createPublicClient, http } = require('viem');
 const { mainnet } = require('viem/chains');
 
 // 创建公共客户端
@@ -39,7 +39,7 @@ async function readLocksArray(contractAddress) {
   
   try {
     // 首先读取数组长度
-    const lengthData = await getStorageAt(client, {
+    const lengthData = await client.getStorageAt({
       address: contractAddress,
       slot: arraySlot
     });
@@ -58,14 +58,14 @@ async function readLocksArray(contractAddress) {
       // LockInfo 结构体包含 3 个字段，每个字段占用一个槽位
       // 读取 user (address)
       const userSlot = elementSlot;
-      const userData = await getStorageAt(client, {
+      const userData = await client.getStorageAt({
         address: contractAddress,
         slot: userSlot
       });
       
       // 读取 startTime (uint64) - 与 amount (uint256) 在同一个槽位
       const timeAmountSlot = elementSlot + 1n;
-      const timeAmountData = await getStorageAt(client, {
+      const timeAmountData = await client.getStorageAt({
         address: contractAddress,
         slot: timeAmountSlot
       });

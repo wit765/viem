@@ -1,4 +1,4 @@
-const { createPublicClient, http, getStorageAt } = require('viem');
+const { createPublicClient, http } = require('viem');
 const { localhost } = require('viem/chains');
 const { keccak256, encodePacked } = require('viem');
 
@@ -23,7 +23,7 @@ async function readLocksArray(contractAddress) {
   
   try {
     // 首先读取数组长度
-    const lengthData = await getStorageAt(client, {
+    const lengthData = await client.getStorageAt({
       address: contractAddress,
       slot: `0x${arraySlot.toString(16).padStart(64, '0')}`
     });
@@ -43,13 +43,13 @@ async function readLocksArray(contractAddress) {
       // 总共需要 2 个存储槽位
       
       // 读取第一个槽位 (user + startTime)
-      const slot1Data = await getStorageAt(client, {
+      const slot1Data = await client.getStorageAt({
         address: contractAddress,
         slot: elementSlot
       });
       
       // 读取第二个槽位 (amount)
-      const slot2Data = await getStorageAt(client, {
+      const slot2Data = await client.getStorageAt({
         address: contractAddress,
         slot: elementSlot + 1n
       });
