@@ -1,0 +1,24 @@
+{
+  "name": "viem-storage-reader",
+  "version": "1.0.0",
+  "description": "使用 Viem 读取智能合约存储数据",
+  "main": "script/readLocksAccurate.js",
+  "scripts": {
+    "read": "node script/readLocksAccurate.js",
+    "deploy": "forge script script/Deploy.s.sol --rpc-url http://localhost:8545 --broadcast"
+  },
+  "dependencies": {
+    "viem": "^2.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0"
+  },
+  "keywords": [
+    "ethereum",
+    "viem",
+    "solidity",
+    "storage"
+  ],
+  "author": "",
+  "license": "MIT"
+} 
